@@ -1,3 +1,5 @@
+> 🌐 **Language / Dil:** **English** | [Türkçe](README.tr.md)
+
 # Active Directory Security & Group Policy Hardening
 
 Universal, vendor-neutral **Active Directory (AD) Group Policy (GPO)** hardening guides, operational runbooks, and PowerShell verification scripts designed for enterprise Windows Server environments.
@@ -10,7 +12,8 @@ Default Windows Server configurations often leave critical security gaps—such 
 
 | Category | Document / Script | Purpose |
 | :--- | :--- | :--- |
-| **GPO Guide** | [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md) | Enforce automatic logoff for disconnected and idle RDP sessions via Active Directory GPO |
+| **GPO Guide (EN)** | [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md) | Enforce automatic logoff for disconnected and idle RDP sessions via Active Directory GPO |
+| **GPO Guide (TR)** | [gpo-tr/rdp-session-time-limits.md](gpo-tr/rdp-session-time-limits.md) | Turkish translation of the RDP Session Time Limits GPO guide |
 | **PowerShell (Apply)** | [scripts/Set-RdpSessionTimeout.ps1](scripts/Set-RdpSessionTimeout.ps1) | Local/standalone fallback script to configure Terminal Services timeout policy keys |
 | **PowerShell (Audit)** | [scripts/Verify-RdpSessionPolicy.ps1](scripts/Verify-RdpSessionPolicy.ps1) | Read-only audit script to verify applied GPO registry values and detect stale disconnected sessions |
 

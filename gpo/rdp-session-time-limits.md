@@ -1,3 +1,5 @@
+> 🌐 **Language / Dil:** **English** | [Türkçe](../gpo-tr/rdp-session-time-limits.md)
+
 # GPO Guide: Remote Desktop (RDP) Session Time Limits
 
 ## 1. Security Rationale
