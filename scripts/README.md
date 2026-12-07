@@ -12,6 +12,8 @@ Language-independent PowerShell scripts for applying and auditing the Active Dir
 | [Verify-RdpSessionPolicy.ps1](Verify-RdpSessionPolicy.ps1) | Audit (Read-only) | Standard / Admin | Inspects applied Terminal Services timeout registry keys and lists current active/disconnected user sessions via `query user`. |
 | [Set-PasswordExpirationPolicy.ps1](Set-PasswordExpirationPolicy.ps1) | Apply | Domain Admin + RSAT (`ActiveDirectory` module) | Configures a 45-day password expiration policy either domain-wide (`-Scope Domain`) or for a specific security group via Fine-Grained Password Policy (`-Scope FGPP`). Supports `-WhatIf`. |
 | [Verify-PasswordExpirationPolicy.ps1](Verify-PasswordExpirationPolicy.ps1) | Audit (Read-only) | RSAT (`ActiveDirectory` module) or `net accounts` fallback | Audits the Default Domain Password Policy, lists any FGPPs (PSOs), flags enabled accounts with `PasswordNeverExpires`, and lists accounts expiring soon. |
+| [Set-DesktopWallpaperPolicy.ps1](Set-DesktopWallpaperPolicy.ps1) | Apply | Standard User (or Admin if writing to `C:\ProgramData`) | Optionally stages a corporate wallpaper locally and configures `HKCU` Desktop Wallpaper policy keys (`Wallpaper`, `WallpaperStyle`, `NoChangingWallPaper`). Supports `-WhatIf`. |
+| [Verify-DesktopWallpaperPolicy.ps1](Verify-DesktopWallpaperPolicy.ps1) | Audit (Read-only) | Standard User | Inspects `HKCU` Desktop Wallpaper GPO registry keys and verifies that the configured image file is accessible from the current session. |
 
 ---
 
@@ -42,6 +44,18 @@ Language-independent PowerShell scripts for applying and auditing the Active Dir
 
 # Audit policies, non-expiring accounts, and passwords expiring within 14 days
 .\Verify-PasswordExpirationPolicy.ps1 -ExpiringWithinDays 14
+```
+
+### 3. Corporate Desktop Wallpaper Policy
+```powershell
+# Preview staging and policy changes
+.\Set-DesktopWallpaperPolicy.ps1 -SourcePath "\\corp.example\NETLOGON\Wallpapers\corporate-wallpaper.jpg" -PreventChange -WhatIf
+
+# Stage locally to C:\ProgramData\Corporate\wallpaper.jpg, apply Fill style, and lock user changes
+.\Set-DesktopWallpaperPolicy.ps1 -SourcePath "\\corp.example\NETLOGON\Wallpapers\corporate-wallpaper.jpg" -Style Fill -PreventChange
+
+# Audit applied wallpaper GPO keys and verify file accessibility
+.\Verify-DesktopWallpaperPolicy.ps1
 ```
 
 ---
