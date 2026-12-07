@@ -1,0 +1,32 @@
+# Active Directory Security & Group Policy Hardening
+
+Universal, vendor-neutral **Active Directory (AD) Group Policy (GPO)** hardening guides, operational runbooks, and PowerShell verification scripts designed for enterprise Windows Server environments.
+
+## Why This Repository Exists
+
+Default Windows Server configurations often leave critical security gaps—such as Remote Desktop (RDP) sessions staying disconnected (`Disc`) indefinitely, keeping privileged Kerberos TGT and NTLM credentials resident in `lsass.exe` memory for days or weeks. This repository provides clean, reproducible, least-privilege GPO baselines and verification scripts that can be deployed in any Active Directory domain.
+
+## Contents
+
+| Category | Document / Script | Purpose |
+| :--- | :--- | :--- |
+| **GPO Guide** | [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md) | Enforce automatic logoff for disconnected and idle RDP sessions via Active Directory GPO |
+| **PowerShell (Apply)** | [scripts/Set-RdpSessionTimeout.ps1](scripts/Set-RdpSessionTimeout.ps1) | Local/standalone fallback script to configure Terminal Services timeout policy keys |
+| **PowerShell (Audit)** | [scripts/Verify-RdpSessionPolicy.ps1](scripts/Verify-RdpSessionPolicy.ps1) | Read-only audit script to verify applied GPO registry values and detect stale disconnected sessions |
+
+## Quick Start
+
+1. Read the step-by-step GPO guide: [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md)
+2. Create and link the GPO to your target **Servers OU** (excluding dedicated multi-user RDS/VDI farms if different SLAs apply).
+3. Force policy refresh on target servers:
+   ```powershell
+   gpupdate /force
+   ```
+4. Verify policy enforcement:
+   ```powershell
+   .\scripts\Verify-RdpSessionPolicy.ps1
+   ```
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
