@@ -14,6 +14,8 @@ Varsayılan Windows Server yapılandırmaları sıklıkla kritik güvenlik açı
 | :--- | :--- | :--- |
 | **GPO Rehberi (TR)** | [gpo-tr/rdp-session-time-limits.md](gpo-tr/rdp-session-time-limits.md) | Active Directory GPO ile bağlantısı kesilmiş ve boşta kalan RDP oturumları için otomatik oturum kapatma (logoff) zorunlu kılma |
 | **GPO Rehberi (EN)** | [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md) | Aynı rehberin İngilizce sürümü |
+| **GPO Rehberi (TR)** | [gpo-tr/password-expiration-policy.md](gpo-tr/password-expiration-policy.md) | Default Domain Policy veya Fine-Grained Password Policy (FGPP) ile 45 günde bir otomatik parola değiştirme zorunluluğu |
+| **GPO Rehberi (EN)** | [gpo/password-expiration-policy.md](gpo/password-expiration-policy.md) | 45 günlük parola değiştirme rehberinin İngilizce sürümü |
 | **PowerShell (Uygulama)** | [scripts/Set-RdpSessionTimeout.ps1](scripts/Set-RdpSessionTimeout.ps1) | Terminal Services zaman aşımı ilke anahtarlarını yapılandırmak için yerel/tekil (standalone) yedek betik |
 | **PowerShell (Denetim)** | [scripts/Verify-RdpSessionPolicy.ps1](scripts/Verify-RdpSessionPolicy.ps1) | Uygulanan GPO kayıt defteri değerlerini doğrulayan ve eski bağlantısı kesilmiş oturumları tespit eden salt okunur denetim betiği |
 

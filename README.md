@@ -14,6 +14,8 @@ Default Windows Server configurations often leave critical security gaps—such 
 | :--- | :--- | :--- |
 | **GPO Guide (EN)** | [gpo/rdp-session-time-limits.md](gpo/rdp-session-time-limits.md) | Enforce automatic logoff for disconnected and idle RDP sessions via Active Directory GPO |
 | **GPO Guide (TR)** | [gpo-tr/rdp-session-time-limits.md](gpo-tr/rdp-session-time-limits.md) | Turkish translation of the RDP Session Time Limits GPO guide |
+| **GPO Guide (EN)** | [gpo/password-expiration-policy.md](gpo/password-expiration-policy.md) | Enforce 45-day automatic password rotation via Default Domain Policy or Fine-Grained Password Policy (FGPP) |
+| **GPO Guide (TR)** | [gpo-tr/password-expiration-policy.md](gpo-tr/password-expiration-policy.md) | Turkish translation of the 45-day Password Expiration Policy guide |
 | **PowerShell (Apply)** | [scripts/Set-RdpSessionTimeout.ps1](scripts/Set-RdpSessionTimeout.ps1) | Local/standalone fallback script to configure Terminal Services timeout policy keys |
 | **PowerShell (Audit)** | [scripts/Verify-RdpSessionPolicy.ps1](scripts/Verify-RdpSessionPolicy.ps1) | Read-only audit script to verify applied GPO registry values and detect stale disconnected sessions |
 
