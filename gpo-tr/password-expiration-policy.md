@@ -135,7 +135,19 @@ Standart Registry tabanlı GPO'lardan farklı olarak Domain Parola Politikaları
 
 ## 4. Doğrulama
 
-### Seçenek A: Varsayılan Domain Parola Politikasını Kontrol Etme (PowerShell)
+### Seçenek A: Otomatik Denetim Betiği (Audit Script)
+Depoda yer alan doğrulama betiğini bir Domain Controller veya RSAT kurulu iş istasyonunda çalıştırın:
+
+```powershell
+.\scripts\Verify-PasswordExpirationPolicy.ps1
+```
+
+Önümüzdeki 14 gün içinde süresi dolacak hesapları listelemek için:
+```powershell
+.\scripts\Verify-PasswordExpirationPolicy.ps1 -ExpiringWithinDays 14
+```
+
+### Seçenek B: Varsayılan Domain Parola Politikasını Kontrol Etme (PowerShell)
 ```powershell
 Get-ADDefaultDomainPasswordPolicy |
     Select-Object MaxPasswordAge, MinPasswordAge, PasswordHistoryCount, MinPasswordLength, ComplexityEnabled
@@ -150,19 +162,19 @@ MinPasswordLength    : 14
 ComplexityEnabled    : True
 ```
 
-### Seçenek B: Hızlı Yerleşik Komut (RSAT Gerektirmez)
+### Seçenek C: Hızlı Yerleşik Komut (RSAT Gerektirmez)
 ```powershell
 net accounts /domain
 ```
 Çıktıda **`Maximum password age (days): 45`** satırının göründüğünü doğrulayın.
 
-### Seçenek C: Belirli Bir Kullanıcı İçin Etkin Politikayı Doğrulama (FGPP Kontrolü)
+### Seçenek D: Belirli Bir Kullanıcı İçin Etkin Politikayı Doğrulama (FGPP Kontrolü)
 ```powershell
 Get-ADUserResultantPasswordPolicy -Identity "kullanici_adi" |
     Select-Object Name, Precedence, MaxPasswordAge, MinPasswordLength
 ```
 
-### Seçenek D: Kullanıcıların Parola Bitiş Tarihlerini Listeleme
+### Seçenek E: Kullanıcıların Parola Bitiş Tarihlerini Listeleme
 ```powershell
 Get-ADUser -Filter { Enabled -eq $true -and PasswordNeverExpires -eq $false } `
     -Properties PasswordLastSet, "msDS-UserPasswordExpiryTimeComputed" |

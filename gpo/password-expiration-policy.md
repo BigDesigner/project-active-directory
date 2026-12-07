@@ -135,7 +135,19 @@ Unlike standard Registry-backed GPOs, Domain Password Policies are stored direct
 
 ## 4. Verification
 
-### Option A: Check Default Domain Password Policy (PowerShell)
+### Option A: Automated Audit Script
+Run the included verification script on a Domain Controller or RSAT workstation:
+
+```powershell
+.\scripts\Verify-PasswordExpirationPolicy.ps1
+```
+
+To also list accounts expiring within 14 days:
+```powershell
+.\scripts\Verify-PasswordExpirationPolicy.ps1 -ExpiringWithinDays 14
+```
+
+### Option B: Check Default Domain Password Policy (PowerShell)
 ```powershell
 Get-ADDefaultDomainPasswordPolicy |
     Select-Object MaxPasswordAge, MinPasswordAge, PasswordHistoryCount, MinPasswordLength, ComplexityEnabled
@@ -150,19 +162,19 @@ MinPasswordLength    : 14
 ComplexityEnabled    : True
 ```
 
-### Option B: Quick Built-in Command (No RSAT Required)
+### Option C: Quick Built-in Command (No RSAT Required)
 ```powershell
 net accounts /domain
 ```
 Verify that **`Maximum password age (days): 45`** is displayed.
 
-### Option C: Verify Effective Policy for a Specific User (FGPP Check)
+### Option D: Verify Effective Policy for a Specific User (FGPP Check)
 ```powershell
 Get-ADUserResultantPasswordPolicy -Identity "jdoe" |
     Select-Object Name, Precedence, MaxPasswordAge, MinPasswordLength
 ```
 
-### Option D: Inspect Computed Password Expiry Dates
+### Option E: Inspect Computed Password Expiry Dates
 ```powershell
 Get-ADUser -Filter { Enabled -eq $true -and PasswordNeverExpires -eq $false } `
     -Properties PasswordLastSet, "msDS-UserPasswordExpiryTimeComputed" |
